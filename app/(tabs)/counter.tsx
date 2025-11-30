@@ -5,6 +5,7 @@ import {ThemedText} from '@/components/themed-text';
 import {ThemedView} from '@/components/themed-view';
 import ThemedButton from '@/components/themed-button';
 import {useState} from 'react';
+import DataFetcher from "@/components/data-fetcher";
 
 export default function TabTwoScreen() {
 
@@ -19,12 +20,15 @@ export default function TabTwoScreen() {
                 <ThemedText type="title">Counter</ThemedText>
             </ThemedView>
             <ThemedView style={styles.counterContainer}>
-                <ThemedText style={styles.counterText}>{count}</ThemedText>
+                <ThemedText style={styles.counterText}>Page: {count}</ThemedText>
                 <ThemedButton
-                    title="Press this button!"
+                    title="Press for next page!"
                     onPress={() => setCount(count + 1)}
                 />
             </ThemedView>
+            <DataFetcher
+                page={count}
+            />
         </ParallaxScrollView>
     );
 }
