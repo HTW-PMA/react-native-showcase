@@ -4,21 +4,23 @@ import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Dropdown } from 'react-native-element-dropdown';
-import { useState } from 'react';
+// Importiere den useRole-Hook, um auf den Rollenzustand zuzugreifen und ihn zu aktualisieren
+import { useRole } from '@/hooks/use-role';
 
 export default function SettingsScreen() {
 
   console.log('Rendering SettingsScreen component!');
 
+  // Dropdown-Optionen für die Rollenauswahl mit deutschen Bezeichnungen
   const data = [
     { label: 'Studierende', value: 'students' },
     { label: 'Angestellte', value: 'employees' },
     { label: 'Gäste', value: 'guests' },
   ];
 
-  let currentRole = ""; // Einfache Variable (kein State Management)
-  const [role, setRole] = useState(""); // State Management I
-  const [additionalRole, setAdditionalRole] = useState(""); // State Management II
+  // Hole die aktuelle Rolle und die setRole-Funktion aus dem Rollenkontext
+  // Dies ermöglicht es, die ausgewählte Rolle in der gesamten App zu teilen
+  const { role, setRole } = useRole();
 
   return (
     <ParallaxScrollView
@@ -27,9 +29,7 @@ export default function SettingsScreen() {
       <ThemedView style={styles.titleContainer}>
         <ThemedText type="title">Settings</ThemedText>
       </ThemedView>
-      <ThemedText type="subtitle" style={styles.subtitle}>
-        Ohne State Management
-      </ThemedText>
+      {/* Rollenauswahl-Dropdown - aktualisiert den globalen Rollenzustand über den Kontext */}
       <ThemedView style={styles.rowContainer}>
         <ThemedText style={styles.text}>Rolle</ThemedText>
         <Dropdown
@@ -38,55 +38,11 @@ export default function SettingsScreen() {
           valueField="value"
           placeholder="Wähle ..."
           onChange={item => {
-            currentRole = item.value;
-          }}
-          value={
-            currentRole
-          }
-          style={styles.dropdown}
-          renderLeftIcon={() => (
-            <Ionicons style={styles.icon} color="black" name={'people'} size={20} />
-          )}
-        />
-      </ThemedView>
-      <ThemedText type="subtitle" style={styles.subtitle}>
-        Mit State Management
-      </ThemedText>
-      <ThemedView style={styles.rowContainer}>
-        <ThemedText style={styles.text}>Rolle</ThemedText>
-        <Dropdown
-          data={data}
-          labelField="label"
-          valueField="value"
-          placeholder="Wähle ..."
-          onChange={item => {
+            // Aktualisiere den globalen Rollenzustand, wenn der Benutzer eine Rolle auswählt
+            // Diese Änderung wird in anderen Bildschirmen (z.B. Timer-Bildschirm) widergespiegelt
             setRole(item.value);
           }}
-          value={
-            role
-          }
-          style={styles.dropdown}
-          renderLeftIcon={() => (
-            <Ionicons style={styles.icon} color="black" name={'people'} size={20} />
-          )}
-        />
-      </ThemedView>
-      <ThemedText type="subtitle" style={styles.subtitle}>
-        Auch mit State Management
-      </ThemedText>
-      <ThemedView style={styles.rowContainer}>
-        <ThemedText style={styles.text}>Zusatzrolle</ThemedText>
-        <Dropdown
-          data={data}
-          labelField="label"
-          valueField="value"
-          placeholder="Wähle ..."
-          onChange={item => {
-            setAdditionalRole(item.value);
-          }}
-          value={
-            additionalRole
-          }
+          value={role}
           style={styles.dropdown}
           renderLeftIcon={() => (
             <Ionicons style={styles.icon} color="black" name={'people'} size={20} />
