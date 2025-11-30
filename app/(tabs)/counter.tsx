@@ -15,12 +15,12 @@ export default function TabTwoScreen() {
     return (
         <ParallaxScrollView
             headerBackgroundColor={{light: '#D0D0D0', dark: '#353636'}}
-            headerImage={<Ionicons size={310} name="calculator" style={styles.headerImage}/>}>
+            headerImage={<Ionicons size={310} name="people" style={styles.headerImage}/>}>
             <ThemedView style={styles.titleContainer}>
-                <ThemedText type="title">Counter</ThemedText>
+                <ThemedText type="title">Rick & Morty</ThemedText>
             </ThemedView>
             <ThemedView style={styles.counterContainer}>
-                <ThemedText style={styles.counterText}>Page: {count}</ThemedText>
+                <ThemedText style={styles.pageText}>Page: {count}</ThemedText>
                 <ThemedButton
                     title="Press for next page!"
                     onPress={() => setCount(count + 1)}
@@ -51,18 +51,16 @@ const styles = StyleSheet.create({
         marginVertical: 16,
     },
     counterContainer: {
+        flexDirection: 'row',
         alignItems: 'center',
-        marginBottom: 20,
-        paddingVertical: 20,
+        justifyContent: 'center',
+        gap: 16,
+        marginBottom: 8,
+        paddingVertical: 12,
         paddingHorizontal: 20,
-        minHeight: 80,
     },
-    counterText: {
-        fontSize: 48,
-        fontWeight: 'bold',
-        textAlign: 'center',
-        lineHeight: 56,
-        includeFontPadding: false,
-        marginVertical: 20,
+    pageText: {
+        fontSize: 16,
+        fontWeight: '600',
     },
 });

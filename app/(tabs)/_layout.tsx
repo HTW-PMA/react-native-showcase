@@ -26,8 +26,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="counter"
         options={{
-          title: 'Counter',
-          tabBarIcon: ({ color }) => <Ionicons size={28} name="add-circle" color={color} />,
+          title: 'Characters',
+          tabBarIcon: ({ color }) => <Ionicons size={28} name="people" color={color} />,
         }}
       />
       <Tabs.Screen
